@@ -13,6 +13,7 @@ import {
   Bell,
   ArrowLeft,
   Send,
+  MessageCircle,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
@@ -180,13 +181,22 @@ export default function CalendarioPage() {
           </div>
 
           {/* CTA */}
-          <Button
-            size="sm"
-            className="hidden sm:flex gap-2 bg-emerald-500 hover:bg-emerald-400 text-white rounded-lg shadow-sm"
-          >
-            <Send className="size-3.5" />
-            Telegram
-          </Button>
+          <div className="hidden sm:flex gap-2">
+            <Button
+              size="sm"
+              className="gap-1.5 bg-emerald-500 hover:bg-emerald-400 text-white rounded-lg shadow-sm"
+            >
+              <Send className="size-3.5" />
+              Telegram
+            </Button>
+            <Button
+              size="sm"
+              className="gap-1.5 bg-blue-500 hover:bg-blue-400 text-white rounded-lg shadow-sm"
+            >
+              <MessageCircle className="size-3.5" />
+              WhatsApp
+            </Button>
+          </div>
         </div>
       </header>
 
@@ -357,7 +367,7 @@ export default function CalendarioPage() {
                     <div className="flex items-center gap-1.5 mt-2 pt-2 border-t border-gray-200">
                       <Bell className="size-3 text-blue-500" />
                       <span className="text-[10px] text-blue-600 font-medium">
-                        Notificação via Telegram 24h antes
+                        Notificação via Telegram ou WhatsApp 24h antes
                       </span>
                     </div>
                   </div>

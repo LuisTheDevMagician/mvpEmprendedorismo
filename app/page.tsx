@@ -5,6 +5,7 @@ import {
   BookOpen,
   CalendarDays,
   Send,
+  MessageCircle,
   UserPlus,
   ChevronRight,
 } from "lucide-react"
@@ -16,7 +17,7 @@ const features = [
     icon: Bell,
     title: "Alertas Automáticos",
     description:
-      "Notificações via Telegram 24h antes de cada entrega. Sem estresse, sem surpresas de última hora.",
+      "Notificações via Telegram ou WhatsApp 24h antes de cada entrega. Sem estresse, sem surpresas.",
     accent: "emerald",
   },
   {
@@ -50,9 +51,9 @@ const steps = [
   },
   {
     icon: Send,
-    title: "Alunos recebem no Telegram",
+    title: "Alunos recebem o alerta",
     description:
-      "Cada aluno inscrito recebe o alerta direto no Telegram, sem precisar ficar checando grupos.",
+      "Cada aluno escolhe receber pelo Telegram ou WhatsApp — o alerta chega na hora certa, no canal preferido.",
   },
 ]
 
@@ -126,22 +127,34 @@ export default function Home() {
 
           <p className="text-gray-400 text-lg sm:text-xl max-w-xl leading-relaxed mb-10">
             Centralize todas as entregas, provas e seminários do seu curso em
-            um único lugar e receba alertas automáticos via Telegram.
+            um único lugar e receba alertas automáticos via Telegram ou WhatsApp.
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <Button
-              size="lg"
-              className="bg-emerald-500 hover:bg-emerald-400 text-white font-semibold gap-2 rounded-xl px-8 h-12 text-base shadow-lg shadow-emerald-500/25 transition-all hover:-translate-y-0.5"
-            >
-              <Send className="size-4" />
-              Inscrever no Telegram
-            </Button>
-            <Link href="/calendario">
+          <div className="flex flex-col items-center gap-4">
+            <p className="text-xs text-gray-500 uppercase tracking-widest font-medium">
+              Inscrever e receber alertas via
+            </p>
+            <div className="flex flex-col sm:flex-row gap-3">
               <Button
-                variant="outline"
                 size="lg"
-                className="border-white/10 bg-white/5 text-white hover:bg-white/10 hover:border-white/20 gap-2 rounded-xl px-8 h-12 text-base w-full sm:w-auto transition-all hover:-translate-y-0.5"
+                className="bg-emerald-500 hover:bg-emerald-400 text-white font-semibold gap-2 rounded-xl px-7 h-12 text-base shadow-lg shadow-emerald-500/25 transition-all hover:-translate-y-0.5"
+              >
+                <Send className="size-4" />
+                Telegram
+              </Button>
+              <Button
+                size="lg"
+                className="bg-blue-500 hover:bg-blue-400 text-white font-semibold gap-2 rounded-xl px-7 h-12 text-base shadow-lg shadow-blue-500/25 transition-all hover:-translate-y-0.5"
+              >
+                <MessageCircle className="size-4" />
+                WhatsApp
+              </Button>
+            </div>
+            <Link href="/calendario" className="mt-1">
+              <Button
+                variant="ghost"
+                size="sm"
+                className="text-gray-400 hover:text-white hover:bg-white/5 gap-1.5"
               >
                 <CalendarDays className="size-4" />
                 Ver Calendário
@@ -152,7 +165,7 @@ export default function Home() {
           {/* Stat chips */}
           <div className="flex flex-wrap justify-center gap-3 mt-14">
             {[
-              { label: "Alertas via Telegram", value: "24h antes" },
+              { label: "Alertas via Telegram ou WhatsApp", value: "24h antes" },
               { label: "Disciplinas", value: "Todas em 1 lugar" },
               { label: "Acesso", value: "Gratuito" },
             ].map((stat) => (
