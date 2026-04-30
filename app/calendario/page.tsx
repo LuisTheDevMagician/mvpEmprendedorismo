@@ -14,6 +14,7 @@ import {
   ArrowLeft,
   Send,
   MessageCircle,
+  BookMarked,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
@@ -364,6 +365,13 @@ export default function CalendarioPage() {
                         </span>
                       </div>
                     )}
+                    <button
+                      className="mt-3 w-full flex items-center justify-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm font-semibold text-emerald-700 hover:bg-emerald-100 transition-colors"
+                      style={{ fontFamily: "var(--font-syne)" }}
+                    >
+                      <BookMarked className="size-4" />
+                      Materiais Relacionados
+                    </button>
                     <div className="flex items-center gap-1.5 mt-2 pt-2 border-t border-gray-200">
                       <Bell className="size-3 text-blue-500" />
                       <span className="text-[10px] text-blue-600 font-medium">
