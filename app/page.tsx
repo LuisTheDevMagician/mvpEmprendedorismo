@@ -96,9 +96,8 @@ export default function Home() {
             </div>
             <Link href="/calendario">
               <Button
-                variant="ghost"
                 size="sm"
-                className="text-gray-400 hover:text-white hover:bg-white/5 gap-1"
+                className="border border-white/20 bg-white/5 hover:bg-white/10 text-white font-medium gap-1 rounded-lg backdrop-blur-sm"
               >
                 Calendário
                 <ChevronRight className="size-3.5" />
@@ -150,11 +149,10 @@ export default function Home() {
                 WhatsApp
               </Button>
             </div>
-            <Link href="/calendario" className="mt-1">
+            <Link href="/calendario" className="mt-2">
               <Button
-                variant="ghost"
-                size="sm"
-                className="text-gray-400 hover:text-white hover:bg-white/5 gap-1.5"
+                size="lg"
+                className="border border-white/20 bg-white/5 hover:bg-white/10 text-white font-semibold gap-2 rounded-xl px-7 h-12 text-base transition-all hover:-translate-y-0.5 backdrop-blur-sm"
               >
                 <CalendarDays className="size-4" />
                 Ver Calendário
